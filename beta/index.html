@@ -177,6 +177,22 @@ input[type=datetime-local]{width:100%;min-width:0;-webkit-appearance:none;appear
 .stop.dragging{opacity:.85;box-shadow:0 6px 18px rgba(0,0,0,.45);background:var(--card);border-radius:12px;position:relative;z-index:50}
 .mv{display:flex;flex-direction:column;gap:2px;flex:none}.mv button{min-height:0!important;padding:2px 8px!important;font-size:13px!important;line-height:1.1}
 #reorderBar{display:none;margin:4px 0 8px}
+/* navigazione a tutto schermo */
+#fsBar{display:none;position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:1100;background:rgba(0,0,0,.88);color:#fff;border:2px solid #ffd400;border-radius:14px;padding:8px 10px;align-items:center;gap:10px;font-weight:800}
+#fsBar .fsi{flex:1;min-width:0;line-height:1.25}#fsBar .fsi div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fsBar .a{font-size:17px}#fsBar .b{font-size:14px;color:#ffd400}
+#fsBtn{position:absolute;left:10px;top:calc(var(--fsTop,92px) + 196px);z-index:1100;width:44px;height:44px;border-radius:12px;background:#111;color:#fff;border:2px solid #fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+body.navfs header,body.navfs #bnav{display:none!important}
+body.navfs #navCard{position:fixed;inset:0;z-index:2500;margin:0!important;border:0!important;border-radius:0!important;padding:0!important;background:#000}
+body.navfs #navCard>*:not(#nmapWrap):not(#simBar){display:none!important}
+body.navfs #nmap,body.navfs #m3d{height:100vh!important;height:100dvh!important;border-radius:0!important}
+body.navfs #fsBar{display:flex}
+body.navfs #nmap .leaflet-top{top:calc(env(safe-area-inset-top) + 100px)}
+body.navfs #manBanner{top:calc(env(safe-area-inset-top) + 8px)!important}
+body.navfs #nmap .leaflet-bottom{bottom:calc(env(safe-area-inset-bottom) + 76px)}
+body.navfs #slBox{bottom:calc(env(safe-area-inset-bottom) + 84px)}
+body.navfs #fsBtn{top:calc(env(safe-area-inset-top) + 300px)}
+body.navfs #simBar{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:2600;margin:0;display:flex;width:auto;max-width:calc(100% - 110px)}
 .sheet{background:var(--card);border-top:2px solid var(--acc);border-radius:18px 18px 0 0;padding:14px 14px calc(env(safe-area-inset-bottom) + 18px);width:100%;max-height:88vh;overflow:auto}
 .rrow{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
 .stars span{font-size:26px;color:#555;padding:0 3px;cursor:pointer}
@@ -243,7 +259,7 @@ input[type=datetime-local]{width:100%;min-width:0;-webkit-appearance:none;appear
 
   <div class="foot">
     Mappe © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Percorsi: Valhalla (profilo moto, server FOSSGIS) e OSRM (Open Source Routing Machine) · Ricerca luoghi: Photon · Meteo: <a href="https://open-meteo.com/">Open-Meteo</a> (modelli ECMWF/ICON/GFS).<br>
-    Le previsioni sono indicative: verifica sempre le condizioni reali prima di partire. La navigazione avviene in Google Maps.<br><b id="appVer">VERSIONE DI PROVA = rilascio 25</b>
+    Le previsioni sono indicative: verifica sempre le condizioni reali prima di partire. La navigazione avviene in Google Maps.<br><b id="appVer">VERSIONE DI PROVA = rilascio 26</b>
   </div>
 </main>
 </div>
@@ -256,7 +272,7 @@ input[type=datetime-local]{width:100%;min-width:0;-webkit-appearance:none;appear
     <button id="navStartBtn" class="primary">▶︎ Naviga sul percorso pianificato</button>
     <div class="note" style="margin-top:6px">GoRide guida tappa per tappa con annunci vocali, segnala tappe saltate e uscite dal percorso, e registra anche piega e dati di marcia.</div></div>
   <div class="card" id="navCard" style="display:none">
-    <div id="nmapWrap"><div id="nmap"></div><div id="slBox"><div id="slSign">–</div><div id="slSpd">0</div></div><div id="manBanner" class="manb"><div class="arr" id="manArr">↑</div><div><div class="d" id="manDist"></div><div class="t" id="manTxt"></div></div></div><div id="alertBanner" class="alb"></div><div id="recenter" class="recenter">⟲ torna alla guida</div><div id="blockAsk" class="alb" style="border-color:#ff7a1a;top:96px;bottom:auto"></div></div>
+    <div id="nmapWrap"><div id="nmap"></div><button id="fsBtn" title="Tutto schermo">⛶</button><div id="fsBar"><div class="fsi"><div class="a" id="fsA">–</div><div class="b" id="fsB"></div></div></div><div id="slBox"><div id="slSign">–</div><div id="slSpd">0</div></div><div id="manBanner" class="manb"><div class="arr" id="manArr">↑</div><div><div class="d" id="manDist"></div><div class="t" id="manTxt"></div></div></div><div id="alertBanner" class="alb"></div><div id="recenter" class="recenter">⟲ torna alla guida</div><div id="blockAsk" class="alb" style="border-color:#ff7a1a;top:96px;bottom:auto"></div></div>
     <div id="navStatus" class="navst">✅ Sul percorso</div>
     <div class="grid2">
       <div class="kpi"><span class="mut">Prossima tappa</span><b id="navNext">–</b><span class="mut" id="navNextInfo"></span></div>
@@ -355,6 +371,7 @@ input[type=datetime-local]{width:100%;min-width:0;-webkit-appearance:none;appear
     <div class="sw"><span>🎤 Ascolto continuo in navigazione: di’ “GoRide” + comando (sperimentale)</span><input type="checkbox" id="setVcont"></div>
     <label class="fld">Tariffa media pedaggio moto (€/km)<input type="number" id="setToll" step="0.005" inputmode="decimal"></label>
     <div class="sw"><span>Guida vocale svolta per svolta</span><input type="checkbox" id="setTbt"></div>
+    <div class="sw"><span>⛶ Tutto schermo automatico in navigazione</span><input type="checkbox" id="setFs"></div>
     <div class="sw"><span>🚫 Limite di velocità sulla mappa con allarme</span><input type="checkbox" id="setSl"></div>
     <label class="fld">Tolleranza allarme velocità (km/h oltre il limite)<input type="number" id="setSlTol" step="1" inputmode="numeric"></label>
     <label class="fld">☕ Sosta consigliata contro la stanchezza<select id="setFat"><option value="60">ogni 1 ora di guida</option><option value="90">ogni 1 h 30 di guida</option><option value="120">ogni 2 ore di guida</option><option value="0">disattivata</option></select></label>
@@ -482,6 +499,12 @@ function optimizeStops(){const st=S.stops;if(st.some(x=>!x.p)){toast('Completa p
   const before=len([...Array(st.length).keys()]),after=len(ord);
   if(after>=before-100){toast('L’ordine attuale è già il più corto');return;}
   S.stops=ord.map(k=>st[k]);renderStops();reorderDirty();toast(`🧭 Tappe riordinate: circa ${Math.round((before-after)/1000)} km in meno in linea d’aria`);}
+
+/* ================= navigazione a tutto schermo ================= */
+function navFs(on){document.body.classList.toggle('navfs',!!on);NAV.fs=!!on;const b=$('#fsBtn');if(b)b.textContent=on?'⤡':'⛶';
+  setTimeout(()=>{try{NAV.mapI.invalidateSize();if(M3.map)M3.map.resize();if(NAV.me)navFollow(NAV.lastPr);}catch(e){}},120);}
+$('#fsBtn').onclick=()=>navFs(!NAV.fs);
+$('#fsBar').onclick=()=>{navFs(false);setTimeout(()=>{const k=$('#navNext');if(k)k.scrollIntoView({behavior:'smooth',block:'center'});},200);};
 
 /* scelta di una tappa dalla mappa: doppio tocco sul punto */
 let PICK={t:0,pt:null};
@@ -1609,6 +1632,7 @@ function initGarageForm(){
 function initSettings(){
   renderGarage();
   consInfo();
+  $('#setFs').checked=SET.navFs!==false;$('#setFs').onchange=e=>{SET.navFs=e.target.checked;saveSet();};
   $('#setSl').checked=SET.slOn!==false;$('#setSl').onchange=e=>{SET.slOn=e.target.checked;saveSet();};
   $('#setSlTol').value=SET.slTol??5;$('#setSlTol').onchange=e=>{SET.slTol=Math.max(0,parseInt(e.target.value)||0);saveSet();};
   $('#setFat').value=String(SET.fatigue??90);$('#setFat').onchange=e=>{SET.fatigue=+e.target.value;saveSet();try{renderAll(false);}catch(x){}};
@@ -1838,14 +1862,14 @@ async function startNav(resume){
   navSetGeometry(resume&&resume.coords?resume.coords:r.coords.slice());
   if(resume&&resume.man)NAV.man=resume.man;
   showView('ride');$('#navCard').style.display='block';$('#navStartCard').style.display='none';
-  navMapInit();
+  navMapInit();if(SET.navFs!==false)navFs(true);
   if(!RD.on)await startRide(true,!!resume);
   const n=NAV.stops[NAV.next];
   if(n)speak(`${resume?'Viaggio ripreso':'Navigazione avviata'}. ${NAV.next<NAV.stops.length-1?'Prossima tappa':'Destinazione'}: ${n.name}.`+(!resume&&SET.voice?' '+routeSummaryText(false):''));
   navUI(null);saveTrip();
 }
 function stopNav(silent){
-  if(!NAV.active)return;try{$('#slBox').style.display='none';}catch(e){}document.body.classList.remove('m3');NAV.active=false;try{if(VC)VC.abort();}catch(e){}if(SIM.on){clearInterval(SIM.timer);SIM.on=false;const b=$('#simBar');if(b)b.style.display='none';}navAskClose();clearTrip();
+  if(!NAV.active)return;try{navFs(false);}catch(e){}try{$('#slBox').style.display='none';}catch(e){}document.body.classList.remove('m3');NAV.active=false;try{if(VC)VC.abort();}catch(e){}if(SIM.on){clearInterval(SIM.timer);SIM.on=false;const b=$('#simBar');if(b)b.style.display='none';}navAskClose();clearTrip();
   let tollEur=0;try{const r=S.routes[S.sel];if(r&&r.tollKm)tollEur=r.tollKm*tollRate();}catch(e){}
   RD.navSummary={tollEur,reached:NAV.stops.slice(1).filter(s=>s.state==='done').map(s=>s.name),skipped:NAV.stops.filter(s=>s.state==='skipped').map(s=>s.name)};
   $('#navCard').style.display='none';navStartCardUI();
@@ -1919,11 +1943,13 @@ function navDrawMe(){if(!NAV.mapI||!NAV.me)return;
 function navStatus(t,col){const e=$('#navStatus');e.innerHTML=t;e.style.background=col||'#16351f';}
 function navUI(pr){
   const n=NAV.stops[NAV.next];const last=NAV.stops[NAV.stops.length-1];
-  if(!n){$('#navNext').textContent='Arrivato 🏁';$('#navNextInfo').textContent='';$('#navTot').textContent='0 km';return;}
+  if(!n){$('#navNext').textContent='Arrivato 🏁';$('#navNextInfo').textContent='';$('#navTot').textContent='0 km';try{$('#fsA').textContent='🏁 Arrivato';$('#fsB').textContent='';}catch(e){}return;}
   const along=pr?pr.along:0;const v=Math.max(RD.v*3.6>15?RD.v*3.6:0,NAV.len/NAV.dur*3.6);
   const dn=Math.max(0,n.d-along),dt=Math.max(0,last.d-along);
   $('#navNext').textContent=n.name;$('#navNextInfo').textContent=`${km(dn)} · arrivo ~${fmtT(Date.now()+dn/1000/v*3600000)}`;
   $('#navTot').textContent=km(dt);$('#navTotInfo').textContent=`${last.name} · ~${fmtT(Date.now()+dt/1000/v*3600000)}`;
+  try{$('#fsA').textContent=`🏁 ${String(last.name).split(',')[0]} · ${km(dt)} · arrivo ${fmtT(Date.now()+dt/1000/v*3600000)}`;
+    $('#fsB').textContent=n===last?'':`➜ ${String(n.name).split(',')[0]} · ${km(dn)}`;}catch(e){}
   const me=NAV.me||[NAV.stops[0].p.lat,NAV.stops[0].p.lon];
   const legEnd=n.ci||NAV.coords.length-1;const legStart=pr?pr.i:0;const way=[];
   for(let k=1;k<=3;k++){const j=Math.round(legStart+(legEnd-legStart)*k/4);if(j>legStart&&j<legEnd)way.push(NAV.coords[j]);}
@@ -2995,7 +3021,7 @@ autoStart();
 if(location.hash.startsWith('#r')){try{applyPayload(b64d(location.hash.slice(2)));calc();}catch(e){console.warn(e);}}
 
 /* ================= aggiornamento automatico dell'app ================= */
-const APP_REL=25;
+const APP_REL=26;
 async function checkUpdate(){
   try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=parseInt((await r.text()).trim(),10);
     if(v>APP_REL){const k='motorotta_upd_try';if(LS.get(k,0)===v)return;LS.set(k,v);toast('⬇️ Nuova versione disponibile: aggiorno l’app…');
